@@ -1,5 +1,6 @@
 package com.noteplan.services;
 
+import com.noteplan.config.exceptions.domain.BusinessException;
 import com.noteplan.domain.Notes;
 import com.noteplan.repositories.NotesRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -16,9 +17,9 @@ public class NotesService {
     NotesRepository notesRepository;
     
     public Notes createNote(Notes note) {
-        // Validação: título é obrigatório
+
         if (note.title() == null || note.title().trim().isEmpty()) {
-            throw new IllegalArgumentException("Título da nota é obrigatório");
+            throw new BusinessException("Título da nota é obrigatório");
         }
         
         Notes noteToSave = new Notes(
