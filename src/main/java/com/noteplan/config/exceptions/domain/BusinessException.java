@@ -1,4 +1,4 @@
-package com.noteplan.config.exceptions.http;
+package com.noteplan.config.exceptions.domain;
 
 import com.noteplan.config.exceptions.NoStackTraceException;
 import jakarta.ws.rs.core.Response;
