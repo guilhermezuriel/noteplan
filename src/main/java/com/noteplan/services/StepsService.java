@@ -16,18 +16,16 @@ public class StepsService {
     StepsRepository stepsRepository;
     
     public Steps createStep(Steps step) {
-        // Validação: maximumDate não pode ser no passado
+
         if (step.maximumDate() != null && step.maximumDate().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("Data máxima não pode ser no passado");
         }
         
-        Steps stepToSave = new Steps(
-            step.id() != null ? step.id() : UUID.randomUUID(),
+        Steps stepToSave = Steps.create(
             step.task(),
             step.description(),
-            step.maximumDate() != null ? step.maximumDate() : LocalDate.now(),
+            step.maximumDate(),
             step.completed(),
-            step.createdAt() != null ? step.createdAt() : LocalDateTime.now(),
             step.actionsId()
         );
         
@@ -83,16 +81,8 @@ public class StepsService {
     
     public Steps completeStep(UUID id) {
         Steps step = getStepById(id);
-        Steps completedStep = new Steps(
-            step.id(),
-            step.task(),
-            step.description(),
-            step.maximumDate(),
-            true,
-            step.createdAt(),
-            step.actionsId()
-        );
-        return stepsRepository.update(completedStep);
+        step.completeTask();
+        return stepsRepository.update(step);
     }
     
     public List<Steps> getOverdueSteps() {
